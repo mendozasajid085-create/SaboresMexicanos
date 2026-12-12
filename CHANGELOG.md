@@ -9,3 +9,4 @@ Todos los cambios notables de **Sabores de México** se documentan en este archi
 - **T2. Catálogo:** creación de `catalogo/comidas.json` con los chilaquiles y `scripts/validar.py` para validar campos obligatorios, ids únicos, ingredientes/efectos vanilla y colisiones de recetas.
 - **T3. Generador:** creación de `scripts/construir.py` para generar `dist/sabores_mexico_datapack.zip` (formato 129) y `dist/sabores_mexico_resources.zip` (formato 104) con recetas, idiomas (`es_mx`, `en_us`) y soporte automático de texturas/modelos (`assets/sabores/items/`, `models/item/`, `textures/item/`).
 - **T4. Menú:** agregados bolillo, tacos al pastor, pozole y pan de muerto en `catalogo/comidas.json`.
+- **T5. Arte:** creadas las texturas provisionales de 16×16 en `arte/` para los 5 platillos iniciales (`bolillo.png`, `chilaquiles.png`, `tacos_al_pastor.png`, `pozole.png`, `pan_de_muerto.png`).
