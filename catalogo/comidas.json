@@ -1,0 +1,31 @@
+{
+  "version_catalogo": 1,
+  "comidas": [
+    {
+      "id": "chilaquiles",
+      "nombre": {
+        "es_mx": "Chilaquiles",
+        "en_us": "Chilaquiles"
+      },
+      "item_base": "minecraft:mushroom_stew",
+      "ingredientes": [
+        "minecraft:bowl",
+        "minecraft:wheat",
+        "minecraft:beetroot",
+        "minecraft:sweet_berries",
+        "minecraft:milk_bucket"
+      ],
+      "hambre": 10,
+      "saturacion": 12,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:fire_resistance",
+          "segundos": 60,
+          "nivel": 1
+        }
+      ],
+      "textura": "chilaquiles.png"
+    }
+  ]
+}
