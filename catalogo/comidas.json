@@ -26,6 +26,100 @@
         }
       ],
       "textura": "chilaquiles.png"
+    },
+    {
+      "id": "bolillo",
+      "nombre": {
+        "es_mx": "Bolillo",
+        "en_us": "Bolillo"
+      },
+      "item_base": "minecraft:bread",
+      "ingredientes": [
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:sugar"
+      ],
+      "hambre": 6,
+      "saturacion": 7,
+      "siempre_comestible": false,
+      "efectos": [],
+      "textura": "bolillo.png"
+    },
+    {
+      "id": "tacos_al_pastor",
+      "nombre": {
+        "es_mx": "Tacos al pastor",
+        "en_us": "Tacos al Pastor"
+      },
+      "item_base": "minecraft:cooked_porkchop",
+      "ingredientes": [
+        "minecraft:cooked_porkchop",
+        "minecraft:wheat",
+        "minecraft:sweet_berries"
+      ],
+      "hambre": 9,
+      "saturacion": 11,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:speed",
+          "segundos": 45,
+          "nivel": 1
+        }
+      ],
+      "textura": "tacos_al_pastor.png"
+    },
+    {
+      "id": "pozole",
+      "nombre": {
+        "es_mx": "Pozole",
+        "en_us": "Pozole"
+      },
+      "item_base": "minecraft:rabbit_stew",
+      "ingredientes": [
+        "minecraft:bowl",
+        "minecraft:cooked_porkchop",
+        "minecraft:wheat",
+        "minecraft:carrot"
+      ],
+      "hambre": 12,
+      "saturacion": 14,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:regeneration",
+          "segundos": 8,
+          "nivel": 1
+        }
+      ],
+      "textura": "pozole.png"
+    },
+    {
+      "id": "pan_de_muerto",
+      "nombre": {
+        "es_mx": "Pan de muerto",
+        "en_us": "Pan de Muerto"
+      },
+      "item_base": "minecraft:bread",
+      "ingredientes": [
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:sugar",
+        "minecraft:egg"
+      ],
+      "hambre": 6,
+      "saturacion": 7,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:night_vision",
+          "segundos": 60,
+          "nivel": 1
+        }
+      ],
+      "textura": "pan_de_muerto.png"
     }
   ]
 }
