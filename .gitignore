@@ -1,0 +1,11 @@
+# Salida generada
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema operativo / entorno
+.directory
+.DS_Store
+Thumbs.db
