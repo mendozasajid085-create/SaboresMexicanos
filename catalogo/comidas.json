@@ -120,6 +120,32 @@
         }
       ],
       "textura": "pan_de_muerto.png"
+    },
+    {
+      "id": "mole",
+      "nombre": {
+        "es_mx": "Mole",
+        "en_us": "Mole"
+      },
+      "item_base": "minecraft:mushroom_stew",
+      "ingredientes": [
+        "minecraft:bowl",
+        "minecraft:cooked_chicken",
+        "minecraft:cocoa_beans",
+        "minecraft:sweet_berries",
+        "minecraft:sugar"
+      ],
+      "hambre": 11,
+      "saturacion": 13,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:absorption",
+          "segundos": 60,
+          "nivel": 1
+        }
+      ],
+      "textura": "mole.png"
     }
   ]
 }
