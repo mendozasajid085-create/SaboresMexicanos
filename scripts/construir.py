@@ -44,6 +44,13 @@ def construir_receta(comida: dict, tiene_textura: bool) -> dict:
     }
 
     efectos = comida.get("efectos", [])
+    consumible: dict[str, object] = {}
+    if "segundos_consumo" in comida:
+        consumible["consume_seconds"] = comida["segundos_consumo"]
+    if "animacion" in comida:
+        consumible["animation"] = comida["animacion"]
+    if "sonido" in comida:
+        consumible["sound"] = comida["sonido"]
     if efectos:
         lista_efectos = []
         for ef in efectos:
@@ -55,14 +62,19 @@ def construir_receta(comida: dict, tiene_textura: bool) -> dict:
                 entrada["amplifier"] = ef["nivel"] - 1
             lista_efectos.append(entrada)
 
-        componentes["minecraft:consumable"] = {
-            "on_consume_effects": [
-                {
-                    "type": "minecraft:apply_effects",
-                    "effects": lista_efectos,
-                }
-            ]
-        }
+        consumible["on_consume_effects"] = [
+            {
+                "type": "minecraft:apply_effects",
+                "effects": lista_efectos,
+            }
+        ]
+    if consumible:
+        componentes["minecraft:consumable"] = consumible
+
+    if "max_apilado" in comida:
+        componentes["minecraft:max_stack_size"] = comida["max_apilado"]
+    if "devuelve" in comida:
+        componentes["minecraft:use_remainder"] = {"id": comida["devuelve"], "count": 1}
 
     if tiene_textura:
         componentes["minecraft:item_model"] = f"{NAMESPACE}:{cid}"

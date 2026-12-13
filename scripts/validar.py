@@ -158,6 +158,32 @@ def validar_item_vanilla(valor: object, contexto: str, errores: list[str]) -> No
         )
 
 
+# Animaciones válidas de minecraft:consumable según minecraft.wiki (26.4).
+ANIMACIONES_VALIDAS = {
+    "none", "eat", "drink", "block", "bow", "spear", "crossbow",
+    "spyglass", "toot_horn", "brush", "bundle", "trident",
+}
+SONIDO_RE = re.compile(r"^minecraft:[a-z0-9_.]+$")
+
+# Recetas vanilla sin forma que usan ingredientes de comida (conjunto exacto).
+# Si una comida usa exactamente estos ingredientes, chocaría con vanilla.
+RECETAS_VANILLA_SIN_FORMA = {
+    "azúcar (caña)": ["minecraft:sugar_cane"],
+    "azúcar (miel)": ["minecraft:honey_bottle"],
+    "estofado de hongos": ["minecraft:bowl", "minecraft:brown_mushroom", "minecraft:red_mushroom"],
+    "ojo de araña fermentado": ["minecraft:spider_eye", "minecraft:brown_mushroom", "minecraft:sugar"],
+    "pastel de calabaza": ["minecraft:pumpkin", "minecraft:sugar", "minecraft:egg"],
+    "semillas de calabaza": ["minecraft:pumpkin"],
+    "semillas de melón": ["minecraft:melon_slice"],
+    "semillas de betabel": ["minecraft:beetroot"],
+    "alga seca (desde bloque)": ["minecraft:dried_kelp_block"],
+}
+CLAVES_VANILLA = {
+    tuple(sorted(Counter(ings).items())): nombre
+    for nombre, ings in RECETAS_VANILLA_SIN_FORMA.items()
+}
+
+
 def validar_catalogo(data: object) -> list[str]:
     errores: list[str] = []
 
@@ -236,6 +262,10 @@ def validar_catalogo(data: object) -> list[str]:
 
                 if todos_validos and isinstance(cid, str):
                     clave_receta = tuple(sorted(Counter(ingredientes).items()))
+                    if clave_receta in CLAVES_VANILLA:
+                        errores.append(
+                            f"{prefijo}.ingredientes: choca con la receta vanilla '{CLAVES_VANILLA[clave_receta]}'."
+                        )
                     if clave_receta in recetas_vistas:
                         otra = recetas_vistas[clave_receta]
                         errores.append(
@@ -293,7 +323,27 @@ def validar_catalogo(data: object) -> list[str]:
                         if not es_entero(niv) or niv < 1:
                             errores.append(f"{epref}.nivel: debe ser un entero mayor o igual a 1.")
 
-        # 9. Textura
+        # 9. Campos opcionales de consumo
+        if "segundos_consumo" in comida:
+            sc = comida["segundos_consumo"]
+            if not es_numero(sc) or sc <= 0:
+                errores.append(f"{prefijo}.segundos_consumo: debe ser un número mayor que 0.")
+        if "animacion" in comida and comida["animacion"] not in ANIMACIONES_VALIDAS:
+            errores.append(
+                f"{prefijo}.animacion: '{comida['animacion']}' no es válida; usa una de {sorted(ANIMACIONES_VALIDAS)}."
+            )
+        if "sonido" in comida:
+            son = comida["sonido"]
+            if not isinstance(son, str) or not SONIDO_RE.match(son):
+                errores.append(f"{prefijo}.sonido: '{son}' debe tener formato 'minecraft:<evento.de.sonido>'.")
+        if "max_apilado" in comida:
+            ma = comida["max_apilado"]
+            if not es_entero(ma) or not (1 <= ma <= 99):
+                errores.append(f"{prefijo}.max_apilado: debe ser un entero entre 1 y 99.")
+        if "devuelve" in comida:
+            validar_item_vanilla(comida["devuelve"], f"{prefijo}.devuelve", errores)
+
+        # 10. Textura
         if "textura" in comida:
             textura = comida["textura"]
             if not isinstance(textura, str) or not TEXTURA_RE.match(textura):

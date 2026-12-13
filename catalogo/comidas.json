@@ -146,6 +146,159 @@
         }
       ],
       "textura": "mole.png"
+    },
+    {
+      "id": "guajolota",
+      "nombre": {
+        "es_mx": "Guajolota",
+        "en_us": "Guajolota"
+      },
+      "item_base": "minecraft:bread",
+      "ingredientes": [
+        "minecraft:bread",
+        "minecraft:wheat",
+        "minecraft:cooked_chicken",
+        "minecraft:sweet_berries"
+      ],
+      "hambre": 14,
+      "saturacion": 14,
+      "siempre_comestible": false,
+      "efectos": [
+        {
+          "id": "minecraft:slowness",
+          "segundos": 10,
+          "nivel": 1
+        }
+      ],
+      "textura": "guajolota.png"
+    },
+    {
+      "id": "torta_chilaquiles",
+      "nombre": {
+        "es_mx": "Torta de chilaquiles",
+        "en_us": "Chilaquiles Torta"
+      },
+      "item_base": "minecraft:bread",
+      "ingredientes": [
+        "minecraft:bread",
+        "minecraft:wheat",
+        "minecraft:beetroot",
+        "minecraft:sweet_berries",
+        "minecraft:milk_bucket"
+      ],
+      "hambre": 13,
+      "saturacion": 14,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:fire_resistance",
+          "segundos": 45,
+          "nivel": 1
+        }
+      ],
+      "textura": "torta_chilaquiles.png"
+    },
+    {
+      "id": "pambazo",
+      "nombre": {
+        "es_mx": "Pambazo",
+        "en_us": "Pambazo"
+      },
+      "item_base": "minecraft:bread",
+      "ingredientes": [
+        "minecraft:bread",
+        "minecraft:potato",
+        "minecraft:cooked_porkchop",
+        "minecraft:sweet_berries"
+      ],
+      "hambre": 11,
+      "saturacion": 12,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:absorption",
+          "segundos": 30,
+          "nivel": 1
+        }
+      ],
+      "textura": "pambazo.png"
+    },
+    {
+      "id": "esquites",
+      "nombre": {
+        "es_mx": "Esquites",
+        "en_us": "Esquites"
+      },
+      "item_base": "minecraft:mushroom_stew",
+      "ingredientes": [
+        "minecraft:bowl",
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:sweet_berries"
+      ],
+      "hambre": 7,
+      "saturacion": 8,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:night_vision",
+          "segundos": 30,
+          "nivel": 1
+        }
+      ],
+      "textura": "esquites.png"
+    },
+    {
+      "id": "quesillo",
+      "nombre": {
+        "es_mx": "Quesillo",
+        "en_us": "Quesillo"
+      },
+      "item_base": "minecraft:cookie",
+      "ingredientes": [
+        "minecraft:milk_bucket",
+        "minecraft:milk_bucket"
+      ],
+      "hambre": 4,
+      "saturacion": 4,
+      "siempre_comestible": false,
+      "efectos": [],
+      "segundos_consumo": 0.8,
+      "textura": "quesillo.png"
+    },
+    {
+      "id": "compadre_mango",
+      "nombre": {
+        "es_mx": "Compadre de mango",
+        "en_us": "Mango Compadre"
+      },
+      "item_base": "minecraft:honey_bottle",
+      "ingredientes": [
+        "minecraft:glass_bottle",
+        "minecraft:sugar_cane",
+        "minecraft:sugar",
+        "minecraft:apple"
+      ],
+      "hambre": 1,
+      "saturacion": 1,
+      "siempre_comestible": true,
+      "efectos": [
+        {
+          "id": "minecraft:strength",
+          "segundos": 30,
+          "nivel": 1
+        },
+        {
+          "id": "minecraft:nausea",
+          "segundos": 10,
+          "nivel": 1
+        }
+      ],
+      "animacion": "drink",
+      "sonido": "minecraft:item.honey_bottle.drink",
+      "max_apilado": 16,
+      "devuelve": "minecraft:glass_bottle",
+      "textura": "compadre_mango.png"
     }
   ]
 }

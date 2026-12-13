@@ -2,6 +2,21 @@
 
 Todos los cambios notables de **Sabores de México** se documentan en este archivo.
 
+## [1.1.0] - 2026-12-13
+
+### Agregado
+- 6 comidas nuevas: guajolota, torta de chilaquiles, pambazo, esquites, quesillo y compadre de mango (bebida, se apila hasta 16 y devuelve la botella), con texturas provisionales 16×16 y nombres `es_mx`/`en_us`.
+- Campos opcionales en el catálogo: `segundos_consumo`, `animacion`, `sonido`, `max_apilado` y `devuelve` (componentes `consumable`, `max_stack_size` y `use_remainder`). Las recetas anteriores se generan idénticas.
+- `validar.py` valida los campos nuevos y detecta choques con recetas vanilla sin forma.
+
+### Cambiado
+- El logro «Banquete Mexicano» ahora exige los 12 platillos (quien ya lo tenía lo conserva).
+
+### Riesgos conocidos
+- Guajolota, torta de chilaquiles y pambazo usan base `bread`: cualquier pan del pack sirve como ingrediente `bread` en ellas.
+- El compadre de mango usa base `honey_bottle`: puede convertirse en azúcar o en bloque de miel. No se usó `ominous_bottle` porque el Mal Presagio viene del componente `ominous_bottle_amplifier`, no de `consumable`.
+- El quesillo usa base `cookie`: dárselo a un loro lo mata, igual que una galleta.
+
 ## [1.0.0] - 2026-12-12
 
 ### Agregado
